@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080"
+  baseURL: "https://student-performance-prediction-system-production.up.railway.app"
 });
 
 // Automatically attach token to every request

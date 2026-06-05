@@ -17,11 +17,15 @@ function ViewStudents() {
   }, []);
 
   const fetchStudents = async () => {
-    try {
-      const res = await axios.get("http://localhost:8080/api/students");
-      setStudents(res.data);
-    } catch (error) {
-      console.error("Error fetching students:", error);
+  try {
+    const res = await axios.get(
+      "https://student-performance-prediction-system-production.up.railway.app/api/students"
+    );
+
+    setStudents(res.data);
+    }
+    catch (error) {
+    console.error("Error fetching students:", error);
     }
   };
 

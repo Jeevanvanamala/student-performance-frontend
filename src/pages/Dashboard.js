@@ -39,17 +39,21 @@ function Dashboard() {
   };
 
   const loadModelInfo = async () => {
-    try {
-      const res = await api.get("/api/predict-ml/3");
-      if (res.data.allModels) {
-        setMlInfo(res.data.allModels);
-      }
-    } catch (err) {
-      console.log("ML info error");
+  try {
+    const res = await api.get("/api/predict-ml/3");
+
+    if (res.data && res.data.allModels) {
+      setMlInfo(res.data.allModels);
+    }
+  } catch (err) {
+      console.log("ML endpoint unavailable");
+      setMlInfo(null);
     }
   };
 
-  if (!stats) return <h4 style={{ color: "white" }}>Loading...</h4>;
+  if (!stats) {
+    return <h4 style={{ color: "white" }}>Loading...</h4>;
+  }
 
   const gradeData = Object.keys(stats.gradeDistribution).map((key) => ({
     name: key,
